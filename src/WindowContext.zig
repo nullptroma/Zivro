@@ -8,6 +8,7 @@ allocator: std.mem.Allocator,
 canvas_texture: ?dvui.Texture = null,
 canvas_width: u32 = 400,
 canvas_height: u32 = 300,
+canvas_pos: dvui.Point = dvui.Point{ .x = 0, .y = 0 },
 
 pub fn init(allocator: std.mem.Allocator) WindowContext {
     return .{
