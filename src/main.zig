@@ -90,6 +90,7 @@ fn gui_frame(ctx: *WindowContext) bool {
             ctx.fillRandomColor() catch |err| {
                 std.debug.print("Error filling canvas: {}\n", .{err});
             };
+            ctx.canvas_pos = .{ .x = 400, .y = 400 };
         }
     }
     left_panel.deinit();
@@ -116,24 +117,41 @@ fn gui_frame(ctx: *WindowContext) bool {
         {
             var textured = dvui_ext.texturedBox(right_panel.data().contentRectScale(), dvui.Rect.all(20));
             {
-                const overlay = dvui.overlay(@src(), .{ .expand = .both });
+                var canvas_box = dvui.box(
+                    @src(),
+                    .{ .dir = .vertical },
+                    .{ .expand = .both },
+                );
                 {
-                    // Отобразить canvas внутри контейнера
-                    if (ctx.canvas_texture) |texture| {
-                        _ = dvui.image(@src(), .{
-                            .source = .{ .texture = texture },
-                        }, .{
-                            .margin = .{ .x = ctx.canvas_pos.x, .y = ctx.canvas_pos.y },
-                            .min_size_content = .{
-                                .w = @floatFromInt(ctx.canvas_width),
-                                .h = @floatFromInt(ctx.canvas_height),
-                            },
-                        });
-                    }
-
                     dvui.label(@src(), "Canvas", .{}, .{ .gravity_x = 0.5, .gravity_y = 0.0 });
+
+                    var scroll = dvui.scrollArea(
+                        @src(),
+                        .{
+                            .scroll_info = &ctx.canvas_scroll,
+                            .vertical_bar = .auto,
+                            .horizontal_bar = .auto,
+                        },
+                        .{ .expand = .both, .background = false },
+                    );
+                    {
+                        // Отобразить canvas внутри scroll area.
+                        // ScrollArea сам двигает дочерние виджеты, поэтому margin не нужен.
+                        if (ctx.canvas_texture) |texture| {
+                            _ = dvui.image(@src(), .{
+                                .source = .{ .texture = texture },
+                            }, .{
+                                .margin = .{ .x = ctx.canvas_pos.x, .y = ctx.canvas_pos.y },
+                                .min_size_content = .{
+                                    .w = @floatFromInt(ctx.canvas_width),
+                                    .h = @floatFromInt(ctx.canvas_height),
+                                },
+                            });
+                        }
+                    }
+                    scroll.deinit();
                 }
-                overlay.deinit();
+                canvas_box.deinit();
             }
             textured.deinit();
         }
