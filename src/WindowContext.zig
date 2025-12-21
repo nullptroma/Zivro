@@ -7,6 +7,7 @@ const WindowContext = @This();
 allocator: std.mem.Allocator,
 canvas: Canvas,
 cpu_render: *CpuRenderEngine,
+frame_index: u64,
 
 pub fn init(allocator: std.mem.Allocator) !WindowContext {
     var self: WindowContext = undefined;
@@ -17,6 +18,8 @@ pub fn init(allocator: std.mem.Allocator) !WindowContext {
     self.cpu_render.* = CpuRenderEngine.init(allocator, .Gradient);
 
     self.canvas = Canvas.init(allocator, self.cpu_render.renderEngine());
+
+    self.frame_index = 0;
 
     return self;
 }
