@@ -15,7 +15,7 @@ pub fn init(allocator: std.mem.Allocator) !WindowContext {
 
     self.cpu_render = try allocator.create(CpuRenderEngine);
     errdefer allocator.destroy(self.cpu_render);
-    self.cpu_render.* = CpuRenderEngine.init(allocator, .Gradient);
+    self.cpu_render.* = CpuRenderEngine.init(allocator, .Squares);
 
     self.canvas = Canvas.init(allocator, self.cpu_render.renderEngine());
 

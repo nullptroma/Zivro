@@ -93,7 +93,7 @@ fn gui_frame(ctx: *WindowContext) bool {
                 std.debug.print("Error filling canvas: {}\n", .{err});
             };
             ctx.canvas.pos = .{ .x = 400, .y = 400 };
-            ctx.canvas.setZoom(dvui.windowNaturalScale());
+            //ctx.canvas.setZoom(dvui.windowNaturalScale());
         }
         if (dvui.checkbox(@src(), &canvas.native_scaling, "Scaling", .{})) {}
     }
