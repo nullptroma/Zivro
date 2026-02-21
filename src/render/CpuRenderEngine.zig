@@ -2,9 +2,9 @@ const std = @import("std");
 const builtin = @import("builtin");
 const dvui = @import("dvui");
 const RenderEngine = @import("RenderEngine.zig").RenderEngine;
-const rast_models = @import("../models/rasterization_models.zig");
-const ImageSize = rast_models.ImageSize;
-const ImageRect = rast_models.ImageRect;
+const basic_models = @import("../models/basic_models.zig");
+const ImageSize = basic_models.ImageSize;
+const ImageRect = basic_models.ImageRect;
 const Allocator = std.mem.Allocator;
 const Color = dvui.Color;
 
