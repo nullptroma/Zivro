@@ -19,7 +19,7 @@ scroll: dvui.ScrollInfo = .{
 },
 native_scaling: bool = true,
 /// Максимальная частота перерисовки при зуме. 0 = без ограничения.
-redraw_throttle_ms: u32 = 40,
+redraw_throttle_ms: u32 = 50,
 _visible_rect: ?ImageRect = null,
 _zoom: f32 = 1,
 _redraw_pending: bool = false,
