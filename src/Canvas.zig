@@ -18,8 +18,12 @@ scroll: dvui.ScrollInfo = .{
     .horizontal = .auto,
 },
 native_scaling: bool = true,
+/// Максимальная частота перерисовки при зуме. 0 = без ограничения.
+redraw_throttle_ms: u32 = 40,
 _visible_rect: ?ImageRect = null,
 _zoom: f32 = 1,
+_redraw_pending: bool = false,
+_last_redraw_time_ms: i64 = 0,
 
 pub fn init(allocator: std.mem.Allocator, document: *Document, engine: RenderEngine) Canvas {
     return .{
@@ -60,6 +64,7 @@ pub fn redrawExample(self: *Canvas) !void {
 
         self.texture = tex;
     }
+    self._last_redraw_time_ms = std.time.milliTimestamp();
 }
 
 // Ресетнуть example изображение в renderEngine
@@ -75,6 +80,26 @@ pub fn setZoom(self: *Canvas, value: f32) void {
 pub fn addZoom(self: *Canvas, value: f32) void {
     self._zoom += value;
     self._zoom = @max(self._zoom, 0.01);
+}
+
+/// Запросить перерисовку (выполнится с учётом redraw_throttle_ms при вызове processPendingRedraw).
+pub fn requestRedraw(self: *Canvas) void {
+    self._redraw_pending = true;
+}
+
+/// Выполнить отложенную перерисовку, если прошло не менее redraw_throttle_ms с прошлой отрисовки.
+pub fn processPendingRedraw(self: *Canvas) !void {
+    if (!self._redraw_pending) return;
+    if (self.redraw_throttle_ms == 0) {
+        self._redraw_pending = false;
+        try self.redrawExample();
+        return;
+    }
+    const now_ms = std.time.milliTimestamp();
+    const elapsed: i64 = if (self._last_redraw_time_ms == 0) self.redraw_throttle_ms else now_ms - self._last_redraw_time_ms;
+    if (elapsed < @as(i64, @intCast(self.redraw_throttle_ms))) return;
+    self._redraw_pending = false;
+    try self.redrawExample();
 }
 
 pub fn getScaledImageSize(self: Canvas) ImageRect {
@@ -103,7 +128,7 @@ pub fn updateVisibleImageRect(self: *Canvas, viewport: dvui.Rect, scroll_offset:
         std.debug.print("Visible Image Rect: {{ x: {}, y: {}, w: {}, h: {} }}\n", .{ next.x, next.y, next.w, next.h });
     }
     if (changed or self.texture == null) {
-        try self.redrawExample();
+        requestRedraw(self);
     }
 }
 
