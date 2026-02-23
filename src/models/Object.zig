@@ -8,7 +8,6 @@ const defaultCommonProperties = @import("Property.zig").defaultCommonProperties;
 const Object = @This();
 
 pub const ShapeKind = enum {
-    rect,
     line,
     ellipse,
     arc,
@@ -79,13 +78,6 @@ fn createWithCommonProperties(allocator: std.mem.Allocator, shape: ShapeKind) !O
         .properties = properties_list,
         .children = std.ArrayList(Object).empty,
     };
-}
-
-pub fn createRect(allocator: std.mem.Allocator) !Object {
-    var obj = try createWithCommonProperties(allocator, .rect);
-    errdefer obj.deinit(allocator);
-    try obj.properties.append(allocator, .{ .data = .{ .size = .{ .width = 100, .height = 100 } } });
-    return obj;
 }
 
 pub fn createEllipse(allocator: std.mem.Allocator) !Object {
