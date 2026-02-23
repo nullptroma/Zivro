@@ -1,4 +1,3 @@
-// Правая панель: контент документа (холст) или заглушка «Нет документа».
 const std = @import("std");
 const dvui = @import("dvui");
 const WindowContext = @import("../WindowContext.zig");

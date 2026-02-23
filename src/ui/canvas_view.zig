@@ -1,4 +1,3 @@
-// Виджет холста: скролл, текстура, зум по Ctrl+колёсико.
 const std = @import("std");
 const dvui = @import("dvui");
 const dvui_ext = @import("dvui_ext.zig");
@@ -120,7 +119,6 @@ fn handleCanvasZoom(canvas: *Canvas, scroll: anytype) void {
     }
 }
 
-/// Обрабатывает события мыши: переводит позицию курсора в координаты документа и сохраняет в canvas.cursor_document_point.
 fn handleCanvasMouse(canvas: *Canvas, scroll: anytype) void {
     const natural_scale = if (canvas.native_scaling) 1 else dvui.windowNaturalScale();
 

@@ -1,4 +1,3 @@
-// Расширения для dvui
 const std = @import("std");
 const dvui = @import("dvui");
 const TexturedBox = @import("./types/TexturedBox.zig");

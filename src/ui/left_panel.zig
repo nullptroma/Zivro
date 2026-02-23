@@ -1,4 +1,3 @@
-// Левая панель: инструменты для активного документа (scaling, тип рендера).
 const dvui = @import("dvui");
 const WindowContext = @import("../WindowContext.zig");
 

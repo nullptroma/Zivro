@@ -1,4 +1,3 @@
-// Верхняя строка: вкладки документов + кнопка «Новый».
 const std = @import("std");
 const dvui = @import("dvui");
 const WindowContext = @import("../WindowContext.zig");

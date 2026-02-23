@@ -1,11 +1,9 @@
-// Корневой кадр UI: разметка и сборка панелей.
 const dvui = @import("dvui");
 const WindowContext = @import("../WindowContext.zig");
 const tab_bar = @import("tab_bar.zig");
 const left_panel = @import("left_panel.zig");
 const right_panel = @import("right_panel.zig");
 
-/// Отрисовать один кадр GUI. Возвращает false при закрытии окна/выходе.
 pub fn guiFrame(ctx: *WindowContext) bool {
     for (dvui.events()) |*e| {
         if (e.evt == .window and e.evt.window.action == .close) return false;

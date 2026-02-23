@@ -1,4 +1,3 @@
-// Интерфейс для рендеринга документа
 const dvui = @import("dvui");
 const CpuRenderEngine = @import("CpuRenderEngine.zig");
 const basic_models = @import("../models/basic_models.zig");
