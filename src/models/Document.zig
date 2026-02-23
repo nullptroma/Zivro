@@ -1,12 +1,9 @@
 const std = @import("std");
 const basic_models = @import("basic_models.zig");
-const properties = @import("Property.zig");
-const Property = properties.Property;
-const PropertyData = properties.Data;
-const Point2 = basic_models.Point2;
 const Size = basic_models.Size;
-const Object = @import("Object.zig");
 const Document = @This();
+
+pub const Object = @import("Object.zig");
 
 size: Size,
 allocator: std.mem.Allocator,
