@@ -49,11 +49,9 @@ fn drawCanvasContent(canvas: *Canvas, scroll: anytype) void {
         .y = scroll_current.y * natural_scale,
     };
 
-    const changed = canvas.updateVisibleImageRect(viewport_px, scroll_px) catch |err| {
-        std.debug.print("updateVisibleImageRect error: {}\n", .{err});
-        return false;
-    };
-    if (changed) canvas.requestRedraw();
+    const changed = canvas.updateVisibleImageRect(viewport_px, scroll_px);
+    if (changed)
+        canvas.requestRedraw();
     canvas.processPendingRedraw() catch |err| {
         std.debug.print("processPendingRedraw error: {}\n", .{err});
     };

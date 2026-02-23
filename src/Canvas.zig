@@ -117,7 +117,7 @@ pub fn getScaledImageSize(self: Canvas) ImageRect {
 /// `viewport` и `scroll_offset` ожидаются в *physical* пикселях (т.е. уже умноженные на windowNaturalScale).
 ///
 /// После обновления (или если текстуры ещё нет) перерисовывает текстуру, чтобы она содержала только видимую часть.
-pub fn updateVisibleImageRect(self: *Canvas, viewport: dvui.Rect, scroll_offset: dvui.Point) !bool {
+pub fn updateVisibleImageRect(self: *Canvas, viewport: dvui.Rect, scroll_offset: dvui.Point) bool {
     const next = computeVisibleImageRect(self.*, viewport, scroll_offset);
     var changed = false;
     if (self._visible_rect) |vis| {
