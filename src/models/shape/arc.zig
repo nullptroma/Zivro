@@ -2,6 +2,7 @@ const std = @import("std");
 const Object = @import("../Object.zig");
 const PropertyData = @import("../Property.zig").Data;
 const Rect = @import("../basic_models.zig").Rect;
+const shape_mod = @import("shape.zig");
 
 /// Теги обязательных свойств (заглушка: arc пока не реализован).
 pub fn getRequiredTags() []const std.meta.Tag(PropertyData) {
@@ -15,7 +16,8 @@ pub fn appendDefaultShapeProperties(allocator: std.mem.Allocator, obj: *Object) 
     return error.ArcNotImplemented;
 }
 
-/// Локальные границы дуги (заглушка: возвращает null).
-pub fn getLocalBounds(_: *const Object) ?Rect {
-    return null;
+/// Локальные границы дуги (заглушка: пока не реализовано).
+pub fn getLocalBounds(obj: *const Object) !Rect {
+    try shape_mod.ensure(obj, .arc);
+    return error.ArcNotImplemented;
 }

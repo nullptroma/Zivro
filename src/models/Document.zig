@@ -4,7 +4,7 @@ const Size = basic_models.Size;
 const Document = @This();
 
 pub const Object = @import("Object.zig");
-const shape = @import("shape.zig");
+const shape = @import("shape/shape.zig");
 
 size: Size,
 allocator: std.mem.Allocator,

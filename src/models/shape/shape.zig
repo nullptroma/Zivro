@@ -1,13 +1,13 @@
 const std = @import("std");
-const Object = @import("Object.zig");
-const Property = @import("Property.zig").Property;
-const PropertyData = @import("Property.zig").Data;
-const defaultCommonProperties = @import("Property.zig").defaultCommonProperties;
-const basic_models = @import("basic_models.zig");
-const line = @import("shape/line.zig");
-const ellipse = @import("shape/ellipse.zig");
-const broken = @import("shape/broken.zig");
-const arc = @import("shape/arc.zig");
+const Object = @import("../Object.zig");
+const Property = @import("../Property.zig").Property;
+const PropertyData = @import("../Property.zig").Data;
+const defaultCommonProperties = @import("../Property.zig").defaultCommonProperties;
+const basic_models = @import("../basic_models.zig");
+const line = @import("line.zig");
+const ellipse = @import("ellipse.zig");
+const broken = @import("broken.zig");
+const arc = @import("arc.zig");
 
 pub const Rect = basic_models.Rect;
 
@@ -54,8 +54,7 @@ fn requiredTagsFor(kind: Object.ShapeKind) []const std.meta.Tag(PropertyData) {
 }
 
 /// Локальные границы объекта (AABB в своих координатах).
-pub fn getLocalBounds(obj: *const Object) ?Rect {
-    ensure(obj, obj.shape) catch return null;
+pub fn getLocalBounds(obj: *const Object) !Rect {
     return switch (obj.shape) {
         .line => line.getLocalBounds(obj),
         .ellipse => ellipse.getLocalBounds(obj),
@@ -72,28 +71,25 @@ test "getLocalBounds" {
 
     var line_obj = try shape.createObject(allocator, .line);
     defer line_obj.deinit(allocator);
-    const line_bounds = getLocalBounds(&line_obj);
-    try std.testing.expect(line_bounds != null);
-    try std.testing.expect(line_bounds.?.x == 0);
-    try std.testing.expect(line_bounds.?.y == 0);
-    try std.testing.expect(line_bounds.?.w == 100);
-    try std.testing.expect(line_bounds.?.h == 0);
+    const line_bounds = try getLocalBounds(&line_obj);
+    try std.testing.expect(line_bounds.x == 0);
+    try std.testing.expect(line_bounds.y == 0);
+    try std.testing.expect(line_bounds.w == 100);
+    try std.testing.expect(line_bounds.h == 0);
 
     var ellipse_obj = try shape.createObject(allocator, .ellipse);
     defer ellipse_obj.deinit(allocator);
-    const ellipse_bounds = getLocalBounds(&ellipse_obj);
-    try std.testing.expect(ellipse_bounds != null);
-    try std.testing.expect(ellipse_bounds.?.x == -50);
-    try std.testing.expect(ellipse_bounds.?.y == -50);
-    try std.testing.expect(ellipse_bounds.?.w == 100);
-    try std.testing.expect(ellipse_bounds.?.h == 100);
+    const ellipse_bounds = try getLocalBounds(&ellipse_obj);
+    try std.testing.expect(ellipse_bounds.x == -50);
+    try std.testing.expect(ellipse_bounds.y == -50);
+    try std.testing.expect(ellipse_bounds.w == 100);
+    try std.testing.expect(ellipse_bounds.h == 100);
 
     var broken_obj = try shape.createObject(allocator, .broken);
     defer broken_obj.deinit(allocator);
-    const broken_bounds = getLocalBounds(&broken_obj);
-    try std.testing.expect(broken_bounds != null);
-    try std.testing.expect(broken_bounds.?.x == 0);
-    try std.testing.expect(broken_bounds.?.y == 0);
-    try std.testing.expect(broken_bounds.?.w == 80);
-    try std.testing.expect(broken_bounds.?.h == 60);
+    const broken_bounds = try getLocalBounds(&broken_obj);
+    try std.testing.expect(broken_bounds.x == 0);
+    try std.testing.expect(broken_bounds.y == 0);
+    try std.testing.expect(broken_bounds.w == 80);
+    try std.testing.expect(broken_bounds.h == 60);
 }

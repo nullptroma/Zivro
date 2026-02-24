@@ -4,6 +4,7 @@ const Property = @import("../Property.zig").Property;
 const PropertyData = @import("../Property.zig").Data;
 const Point2 = @import("../basic_models.zig").Point2;
 const Rect = @import("../basic_models.zig").Rect;
+const shape_mod = @import("shape.zig");
 
 /// Точки ломаной по умолчанию (для создания).
 pub const default_points = [_]Point2{
@@ -24,10 +25,11 @@ pub fn appendDefaultShapeProperties(allocator: std.mem.Allocator, obj: *Object) 
     try obj.properties.append(allocator, .{ .data = .{ .points = points } });
 }
 
-/// Локальные границы ломаной: AABB по всем точкам. Возвращает null, если точек нет.
-pub fn getLocalBounds(obj: *const Object) ?Rect {
-    const p = obj.getProperty(.points) orelse return null;
-    if (p.points.items.len == 0) return null;
+/// Локальные границы ломаной: AABB по всем точкам.
+pub fn getLocalBounds(obj: *const Object) !Rect {
+    try shape_mod.ensure(obj, .broken);
+    const p = obj.getProperty(.points).?;
+    if (p.points.items.len == 0) return error.EmptyPoints;
     var min_x: f32 = p.points.items[0].x;
     var max_x: f32 = min_x;
     var min_y: f32 = p.points.items[0].y;

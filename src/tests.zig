@@ -4,7 +4,7 @@
 test "discover tests" {
     _ = @import("main.zig");
     _ = @import("models/Property.zig");
-    _ = @import("models/shape.zig");
+    _ = @import("models/shape/shape.zig");
 }
 
 // Убедиться, что выполнились все ожидаемые тесты: этот тест пройдёт только если до него дошли (т.е. все предыдущие прошли).
