@@ -1,0 +1,47 @@
+const std = @import("std");
+const Object = @import("../Object.zig");
+const Property = @import("../Property.zig").Property;
+const PropertyData = @import("../Property.zig").Data;
+const Point2 = @import("../basic_models.zig").Point2;
+const Rect = @import("../basic_models.zig").Rect;
+
+/// Точки ломаной по умолчанию (для создания).
+pub const default_points = [_]Point2{
+    .{ .x = 0, .y = 0 },
+    .{ .x = 80, .y = 0 },
+    .{ .x = 80, .y = 60 },
+};
+
+/// Теги обязательных свойств (у ломаной нет const default_shape_properties, только default_points).
+pub fn getRequiredTags() []const std.meta.Tag(PropertyData) {
+    return &[_]std.meta.Tag(PropertyData){.points};
+}
+
+/// Добавляет к объекту свойства по умолчанию для ломаной (points из default_points).
+pub fn appendDefaultShapeProperties(allocator: std.mem.Allocator, obj: *Object) !void {
+    var points = std.ArrayList(Point2).empty;
+    try points.appendSlice(allocator, &default_points);
+    try obj.properties.append(allocator, .{ .data = .{ .points = points } });
+}
+
+/// Локальные границы ломаной: AABB по всем точкам. Возвращает null, если точек нет.
+pub fn getLocalBounds(obj: *const Object) ?Rect {
+    const p = obj.getProperty(.points) orelse return null;
+    if (p.points.items.len == 0) return null;
+    var min_x: f32 = p.points.items[0].x;
+    var max_x: f32 = min_x;
+    var min_y: f32 = p.points.items[0].y;
+    var max_y: f32 = min_y;
+    for (p.points.items[1..]) |pt| {
+        min_x = @min(min_x, pt.x);
+        max_x = @max(max_x, pt.x);
+        min_y = @min(min_y, pt.y);
+        max_y = @max(max_y, pt.y);
+    }
+    return .{
+        .x = min_x,
+        .y = min_y,
+        .w = max_x - min_x,
+        .h = max_y - min_y,
+    };
+}
