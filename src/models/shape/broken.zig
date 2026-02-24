@@ -15,7 +15,9 @@ pub const default_points = [_]Point2{
 
 /// Теги обязательных свойств (у ломаной нет const default_shape_properties, только default_points).
 pub fn getRequiredTags() []const std.meta.Tag(PropertyData) {
-    return &[_]std.meta.Tag(PropertyData){.points};
+    return &[_]std.meta.Tag(PropertyData){
+        .points,
+    };
 }
 
 /// Добавляет к объекту свойства по умолчанию для ломаной (points из default_points).
