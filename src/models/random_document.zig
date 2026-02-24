@@ -3,10 +3,10 @@ const Document = @import("Document.zig");
 const Object = Document.Object;
 const shape = @import("shape/shape.zig");
 const basic_models = @import("basic_models.zig");
-const Size = basic_models.Size;
-const Point2 = basic_models.Point2;
-const Scale2 = basic_models.Scale2;
-const Radii = basic_models.Radii;
+const Size_f = basic_models.Size_f;
+const Point2_f = basic_models.Point2_f;
+const Scale2_f = basic_models.Scale2_f;
+const Radii_f = basic_models.Radii_f;
 
 fn randFloat(rng: std.Random, min: f32, max: f32) f32 {
     return min + (max - min) * rng.float(f32);
@@ -26,10 +26,10 @@ fn randomShapeKind(rng: std.Random) Object.ShapeKind {
 }
 
 /// Случайно заполняет все доступные свойства объекта; позиция — в пределах документа.
-fn randomizeObjectProperties(allocator: std.mem.Allocator, doc_size: *const Size, obj: *Object, rng: std.Random) !void {
+fn randomizeObjectProperties(allocator: std.mem.Allocator, doc_size: *const Size_f, obj: *Object, rng: std.Random) !void {
     const margin: f32 = 8;
-    const max_x = @max(0, doc_size.width - margin);
-    const max_y = @max(0, doc_size.height - margin);
+    const max_x = @max(0, doc_size.w - margin);
+    const max_y = @max(0, doc_size.h - margin);
 
     try obj.setProperty(allocator, .{ .data = .{
         .position = .{
@@ -44,17 +44,19 @@ fn randomizeObjectProperties(allocator: std.mem.Allocator, doc_size: *const Size
             .scale_y = randFloat(rng, 0.25, 2.0),
         },
     } });
-    try obj.setProperty(allocator, .{ .data = .{ .visible = rng.boolean() } });
+    try obj.setProperty(allocator, .{ .data = .{ .visible = true } });
     try obj.setProperty(allocator, .{ .data = .{ .opacity = randFloat(rng, 0.3, 1.0) } });
     try obj.setProperty(allocator, .{ .data = .{ .locked = rng.boolean() } });
 
     const stroke = randRgba(rng);
     try obj.setProperty(allocator, .{ .data = .{ .stroke_rgba = stroke } });
     obj.setProperty(allocator, .{ .data = .{ .fill_rgba = randRgba(rng) } }) catch {};
+    const thickness = randFloat(rng, max_x * 0.01, max_x * 0.1);
+    try obj.setProperty(allocator, .{ .data = .{ .thickness = thickness } });
 
     switch (obj.shape) {
         .line => {
-            const len = randFloat(rng, 20, @min(doc_size.width, doc_size.height) * 0.5);
+            const len = randFloat(rng, 20, @min(doc_size.w, doc_size.h) * 0.5);
             const angle = randFloat(rng, 0, 2 * std.math.pi);
             try obj.setProperty(allocator, .{ .data = .{
                 .end_point = .{
@@ -64,7 +66,7 @@ fn randomizeObjectProperties(allocator: std.mem.Allocator, doc_size: *const Size
             } });
         },
         .ellipse => {
-            const max_r = @min(120, @min(doc_size.width / 4, doc_size.height / 4));
+            const max_r = @min(120, @min(doc_size.w / 4, doc_size.h / 4));
             try obj.setProperty(allocator, .{ .data = .{
                 .radii = .{
                     .x = randFloat(rng, 8, @max(8, max_r)),
@@ -73,7 +75,7 @@ fn randomizeObjectProperties(allocator: std.mem.Allocator, doc_size: *const Size
             } });
         },
         .broken => {
-            var points = std.ArrayList(Point2).empty;
+            var points = std.ArrayList(Point2_f).empty;
             const n = rng.intRangeLessThan(usize, 2, 9);
             var x: f32 = 0;
             var y: f32 = 0;
@@ -96,7 +98,7 @@ pub fn addRandomShapes(doc: *Document, rng: std.Random) !void {
     var total_count: usize = 0;
     const allocator = doc.allocator;
 
-    const n_root = rng.intRangeLessThan(usize, 1, 5);
+    const n_root = rng.intRangeLessThan(usize, 6, 15);
     for (0..n_root) |_| {
         if (total_count >= max_total) break;
         var obj = try shape.createObject(allocator, randomShapeKind(rng));

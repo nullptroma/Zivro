@@ -1,23 +1,23 @@
 const std = @import("std");
 const basic_models = @import("basic_models.zig");
-const Point2 = basic_models.Point2;
-const Scale2 = basic_models.Scale2;
-const Size = basic_models.Size;
-const Radii = basic_models.Radii;
+const Point2_f = basic_models.Point2_f;
+const Scale2_f = basic_models.Scale2_f;
+const Size_f = basic_models.Size_f;
+const Radii_f = basic_models.Radii_f;
 
 pub const Data = union(enum) {
-    position: Point2,
+    position: Point2_f,
     angle: f32,
-    scale: Scale2,
+    scale: Scale2_f,
     visible: bool,
     opacity: f32,
     locked: bool,
 
-    size: Size,
-    radii: Radii,
-    end_point: Point2,
+    size: Size_f,
+    radii: Radii_f,
+    end_point: Point2_f,
 
-    points: std.ArrayList(Point2),
+    points: std.ArrayList(Point2_f),
 
     fill_rgba: u32,
     stroke_rgba: u32,

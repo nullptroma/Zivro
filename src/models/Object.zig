@@ -18,6 +18,7 @@ const default_common_data = [_]PropertyData{
     .{ .opacity = 1.0 },
     .{ .locked = false },
     .{ .stroke_rgba = 0x000000FF },
+    .{ .thickness = 2.0 },
 };
 
 pub const defaultCommonProperties: [default_common_data.len]Property = blk: {
@@ -47,7 +48,6 @@ pub fn setProperty(self: *Object, allocator: std.mem.Allocator, prop: Property) 
             return;
         }
     }
-    std.debug.print("Property not found: {s}\n", .{@tagName(prop.data)});
     return error.PropertyNotFound;
 }
 

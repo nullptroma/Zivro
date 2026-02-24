@@ -9,7 +9,7 @@ const ellipse = @import("ellipse.zig");
 const broken = @import("broken.zig");
 const arc = @import("arc.zig");
 
-pub const Rect = basic_models.Rect;
+pub const Rect = basic_models.Rectf;
 
 /// Создаёт объект с общими свойствами по умолчанию и специфичными для типа фигуры.
 pub fn createObject(allocator: std.mem.Allocator, shape_kind: Object.ShapeKind) !Object {

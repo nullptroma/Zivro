@@ -14,7 +14,7 @@ pub const OpenDocument = struct {
     canvas: Canvas,
 
     pub fn init(allocator: std.mem.Allocator, self: *OpenDocument) void {
-        const default_size = basic_models.Size{ .width = 800, .height = 600 };
+        const default_size = basic_models.Size_f{ .w = 800, .h = 600 };
         self.document = Document.init(allocator, default_size);
         self.cpu_render = CpuRenderEngine.init(allocator, .Squares);
         self.canvas = Canvas.init(allocator, &self.document, (&self.cpu_render).renderEngine());

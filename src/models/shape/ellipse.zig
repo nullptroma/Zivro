@@ -2,7 +2,7 @@ const std = @import("std");
 const Object = @import("../Object.zig");
 const Property = @import("../Property.zig").Property;
 const PropertyData = @import("../Property.zig").Data;
-const Rect = @import("../basic_models.zig").Rect;
+const Rect_f = @import("../basic_models.zig").Rect_f;
 const shape_mod = @import("shape.zig");
 
 /// Свойства фигуры по умолчанию (для создания и проверки типа). Теги для ensure выводятся отсюда.
@@ -21,7 +21,7 @@ pub fn appendDefaultShapeProperties(allocator: std.mem.Allocator, obj: *Object) 
 }
 
 /// Локальные границы эллипса: [-radii.x, -radii.y] .. [radii.x, radii.y].
-pub fn getLocalBounds(obj: *const Object) !Rect {
+pub fn getLocalBounds(obj: *const Object) !Rect_f {
     try shape_mod.ensure(obj, .ellipse);
     const r = obj.getProperty(.radii).?;
     return .{

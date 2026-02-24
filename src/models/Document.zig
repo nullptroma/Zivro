@@ -1,16 +1,16 @@
 const std = @import("std");
 const basic_models = @import("basic_models.zig");
-const Size = basic_models.Size;
+const Size_f = basic_models.Size_f;
 const Document = @This();
 
 pub const Object = @import("Object.zig");
 const shape = @import("shape/shape.zig");
 
-size: Size,
+size: Size_f,
 allocator: std.mem.Allocator,
 objects: std.ArrayList(Object),
 
-pub fn init(allocator: std.mem.Allocator, size: Size) Document {
+pub fn init(allocator: std.mem.Allocator, size: Size_f) Document {
     return .{
         .size = size,
         .allocator = allocator,
