@@ -10,6 +10,7 @@ const Point2_f = @import("models/basic_models.zig").Point2_f;
 const Color = dvui.Color;
 const tools = @import("tools.zig");
 const Toolbar = @import("Toolbar.zig");
+const random_document = @import("random_document.zig");
 const Canvas = @This();
 
 allocator: std.mem.Allocator,
@@ -82,6 +83,11 @@ fn redraw(self: *Canvas) !void {
 pub fn exampleReset(self: *Canvas) !void {
     self.render_engine.exampleReset();
     try self.redraw();
+}
+
+pub fn addRandomShapes(self: *Canvas) !void {
+    try random_document.addRandomShapes(self.document, std.crypto.random);
+    self.requestRedraw();
 }
 
 pub fn setZoom(self: *Canvas, value: f32) void {
