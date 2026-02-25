@@ -5,8 +5,6 @@ const RenderEngine = @import("render/RenderEngine.zig").RenderEngine;
 const Document = @import("models/Document.zig");
 const random_document = @import("models/random_document.zig");
 const basic_models = @import("models/basic_models.zig");
-const tools = @import("tools.zig");
-const Toolbar = @import("Toolbar.zig");
 
 const WindowContext = @This();
 
@@ -23,7 +21,6 @@ pub const OpenDocument = struct {
             allocator,
             &self.document,
             (&self.cpu_render).renderEngine(),
-            Toolbar.init(&tools.default_tools),
         );
     }
 

@@ -1,5 +1,3 @@
-//! Список инструментов по умолчанию для тулбара. Реализации — в каталоге tools/.
-
 const Toolbar = @import("Toolbar.zig");
 const line = @import("tools/line.zig");
 const icons = @import("icons.zig");
