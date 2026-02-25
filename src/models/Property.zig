@@ -19,9 +19,9 @@ pub const Data = union(enum) {
 
     points: std.ArrayList(Point2_f),
 
-    /// Цвет заливки: u32 в формате 0xRRGGBBAA (R старший байт, A младший).
+    /// Цвет заливки, 0xRRGGBBAA.
     fill_rgba: u32,
-    /// Цвет обводки: u32 в формате 0xRRGGBBAA (R старший байт, A младший).
+    /// Цвет обводки, 0xRRGGBBAA.
     stroke_rgba: u32,
 
     thickness: f32,

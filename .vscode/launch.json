@@ -16,6 +16,7 @@
             "request": "launch",
             "program": "${workspaceFolder}/zig-out/bin/Zivro",
             "cwd": "${workspaceFolder}",
+            "MIMode": "gdb",
             "preLaunchTask": "zig: build"
         },
     ]

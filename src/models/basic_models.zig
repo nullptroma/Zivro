@@ -20,7 +20,6 @@ pub const Point2_f = struct {
     y: f32 = 0,
 };
 
-/// Целочисленная точка (например, координаты в буфере пикселей).
 pub const Point2_i = struct {
     x: i32 = 0,
     y: i32 = 0,
@@ -36,7 +35,6 @@ pub const Scale2_f = struct {
     scale_y: f32 = 1,
 };
 
-/// Прямоугольник в координатах документа (f32), например локальные границы объекта.
 pub const Rect_f = struct {
     x: f32 = 0,
     y: f32 = 0,

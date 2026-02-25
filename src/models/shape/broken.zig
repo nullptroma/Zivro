@@ -6,28 +6,28 @@ const Point2_f = @import("../basic_models.zig").Point2_f;
 const Rect_f = @import("../basic_models.zig").Rect_f;
 const shape_mod = @import("shape.zig");
 
-/// Точки ломаной по умолчанию (для создания).
+/// Точки ломаной по умолчанию.
 pub const default_points = [_]Point2_f{
     .{ .x = 0, .y = 0 },
     .{ .x = 80, .y = 0 },
     .{ .x = 80, .y = 60 },
 };
 
-/// Теги обязательных свойств (у ломаной нет const default_shape_properties, только default_points).
+/// Теги обязательных свойств.
 pub fn getRequiredTags() []const std.meta.Tag(PropertyData) {
     return &[_]std.meta.Tag(PropertyData){
         .points,
     };
 }
 
-/// Добавляет к объекту свойства по умолчанию для ломаной (points из default_points).
+/// Добавляет к объекту свойства по умолчанию для ломаной.
 pub fn appendDefaultShapeProperties(allocator: std.mem.Allocator, obj: *Object) !void {
     var points = std.ArrayList(Point2_f).empty;
     try points.appendSlice(allocator, &default_points);
     try obj.properties.append(allocator, .{ .data = .{ .points = points } });
 }
 
-/// Локальные границы ломаной: AABB по всем точкам.
+/// Локальные границы: AABB по точкам.
 pub fn getLocalBounds(obj: *const Object) !Rect_f {
     try shape_mod.ensure(obj, .broken);
     const p = obj.getProperty(.points).?;

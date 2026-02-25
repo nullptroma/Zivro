@@ -4,5 +4,5 @@ const DrawContext = pipeline.DrawContext;
 
 const Object = Document.Object;
 
-/// Рисует дугу (заглушка: пока не реализовано).
+/// Дуга (не реализовано).
 pub fn draw(_: *DrawContext, _: *const Object) void {}

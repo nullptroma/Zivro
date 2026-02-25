@@ -48,7 +48,7 @@ fn drawObject(ctx: *DrawContext, obj: *const Object, parent_transform: Transform
     }
 }
 
-/// Рекурсивно рисует документ в буфер: сначала корневые объекты по порядку, затем их потомков (каждый следующий поверх предыдущего).
+/// Рекурсивно рисует документ в буфер (объекты и потомки по порядку).
 pub fn drawDocument(
     pixels: []@import("dvui").Color.PMA,
     buf_width: u32,
@@ -68,8 +68,6 @@ pub fn drawDocument(
         .scale_x = scale_x,
         .scale_y = scale_y,
     };
-    // вывести visible_rect
-    std.debug.print("visible_rect: {{ x: {}, y: {}, w: {}, h: {} }}\n", .{ visible_rect.x, visible_rect.y, visible_rect.w, visible_rect.h });
     const identity = Transform{};
     for (document.objects.items) |*obj| {
         drawObject(&ctx, obj, identity);

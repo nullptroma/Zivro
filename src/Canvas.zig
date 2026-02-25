@@ -123,8 +123,7 @@ pub fn getZoomedImageSize(self: Canvas) Rect_i {
     };
 }
 
-/// Возвращает координаты точки контента в координатах документа. Всегда возвращает точку,
-/// даже если она за пределами документа
+/// Точка контента -> координаты документа.
 pub fn contentPointToDocument(self: Canvas, content_point: dvui.Point, natural_scale: f32) Point2_f {
     const img = self.getZoomedImageSize();
     const px_x = content_point.x * natural_scale - @as(f32, @floatFromInt(img.x));
@@ -135,7 +134,7 @@ pub fn contentPointToDocument(self: Canvas, content_point: dvui.Point, natural_s
     };
 }
 
-/// Возвращает true, если точка контента лежит внутри холста (документа).
+/// Точка контента внутри холста.
 pub fn isContentPointOnDocument(self: Canvas, content_point: dvui.Point, natural_scale: f32) bool {
     const img = self.getZoomedImageSize();
     const left_n = @as(f32, @floatFromInt(img.x)) / natural_scale;

@@ -12,7 +12,6 @@ fn randFloat(rng: std.Random, min: f32, max: f32) f32 {
     return min + (max - min) * rng.float(f32);
 }
 
-/// Цвет в u32, порядок 0xRRGGBBAA (R старший, A младший; чёрный = 0x000000FF).
 fn randRgba(rng: std.Random) u32 {
     const r = rng.int(u8);
     const g = rng.int(u8);
@@ -26,7 +25,6 @@ fn randomShapeKind(rng: std.Random) Object.ShapeKind {
     return shapes_implemented[rng.intRangeLessThan(usize, 0, shapes_implemented.len)];
 }
 
-/// Случайно заполняет все доступные свойства объекта; позиция — в пределах документа.
 fn randomizeObjectProperties(allocator: std.mem.Allocator, doc_size: *const Size_f, obj: *Object, rng: std.Random) !void {
     const margin: f32 = 8;
     const max_x = @max(0, doc_size.w - margin);
@@ -91,9 +89,7 @@ fn randomizeObjectProperties(allocator: std.mem.Allocator, doc_size: *const Size
     }
 }
 
-/// Создаёт в документе случайное количество фигур (в т.ч. вложенных).
-/// У каждой фигуры все доступные свойства задаются случайно; позиция — в пределах документа.
-/// Реализованные типы: line, ellipse, broken.
+/// Создаёт в документе случайные фигуры (line, ellipse, broken).
 pub fn addRandomShapes(doc: *Document, rng: std.Random) !void {
     const max_total: usize = 80;
     var total_count: usize = 0;
