@@ -7,5 +7,5 @@ pub const ToolContext = struct {
 };
 
 pub const Tool = struct {
-    onCanvasClick: *const fn (*const ToolContext) void,
+    onCanvasClick: *const fn (*const ToolContext) anyerror!void,
 };

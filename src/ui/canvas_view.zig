@@ -167,7 +167,9 @@ fn handleCanvasMouse(canvas: *Canvas, scroll: anytype) void {
                             .canvas = canvas,
                             .document_point = point,
                         };
-                        desc.implementation.onCanvasClick(&ctx);
+                        desc.implementation.onCanvasClick(&ctx) catch |err| {
+                            std.debug.print("onCanvasClick error: {}\n", .{err});
+                        };
                     }
                 }
             },

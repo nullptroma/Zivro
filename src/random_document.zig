@@ -1,8 +1,8 @@
 const std = @import("std");
-const Document = @import("Document.zig");
+const Document = @import("models/Document.zig");
 const Object = Document.Object;
-const shape = @import("shape/shape.zig");
-const basic_models = @import("basic_models.zig");
+const shape = @import("models/shape/shape.zig");
+const basic_models = @import("models/basic_models.zig");
 const Size_f = basic_models.Size_f;
 const Point2_f = basic_models.Point2_f;
 const Scale2_f = basic_models.Scale2_f;
@@ -12,12 +12,13 @@ fn randFloat(rng: std.Random, min: f32, max: f32) f32 {
     return min + (max - min) * rng.float(f32);
 }
 
+/// Цвет в u32, порядок 0xRRGGBBAA (R старший, A младший; чёрный = 0x000000FF).
 fn randRgba(rng: std.Random) u32 {
     const r = rng.int(u8);
     const g = rng.int(u8);
     const b = rng.int(u8);
     const a: u8 = @intCast(rng.intRangeLessThan(usize, 128, 256));
-    return r | (@as(u32, g) << 8) | (@as(u32, b) << 16) | (@as(u32, a) << 24);
+    return (@as(u32, r) << 24) | (@as(u32, g) << 16) | (@as(u32, b) << 8) | a;
 }
 
 fn randomShapeKind(rng: std.Random) Object.ShapeKind {

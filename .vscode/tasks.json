@@ -4,12 +4,11 @@
         {
             "label": "zig: build",
             "type": "shell",
-            "command": "zig build",
+            "command": "zig build -Doptimize=Debug",
             "group": {
                 "kind": "build",
                 "isDefault": true
             },
-            "problemMatcher": ["$gcc"],
         }
     ]
 }
