@@ -117,7 +117,7 @@ pub fn addRandomShapes(doc: *Document, rng: std.Random) !void {
             if (total_count >= max_total) break;
             var child = try shape.createObject(allocator, randomShapeKind(rng));
             try randomizeObjectProperties(allocator, &doc.size, &child, rng);
-            try obj.addChild(allocator, child);
+            try obj.addChild(allocator, child, &doc.next_object_id);
             total_count += 1;
         }
         for (obj.children.items[base_len..]) |*child| {
