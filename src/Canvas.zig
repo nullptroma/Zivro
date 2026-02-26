@@ -99,6 +99,11 @@ pub fn addZoom(self: *Canvas, value: f32) void {
     self._zoom = @max(self._zoom, 0.01);
 }
 
+pub fn multZoom(self: *Canvas, value: f32) void {
+    self._zoom *= value;
+    self._zoom = @max(self._zoom, 0.01);
+}
+
 pub fn getZoom(self: Canvas) f32 {
     return self._zoom;
 }

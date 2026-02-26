@@ -135,7 +135,8 @@ fn handleCanvasZoom(canvas: *Canvas, scroll: anytype) void {
                             };
                             const doc_pt = canvas.contentPointToDocument(content_pt, natural_scale);
 
-                            canvas.addZoom(y / 1000);
+                            // canvas.addZoom(y / 1000);
+                            canvas.multZoom(1 + y / 3000);
                             canvas.requestRedraw();
 
                             // Сдвигаем viewport так, чтобы точка под курсором (даже вне холста) не уезжала
