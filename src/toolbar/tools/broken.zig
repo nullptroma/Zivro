@@ -1,9 +1,9 @@
 const Tool = @import("../Tool.zig");
-const shape = @import("../models/shape/shape.zig");
+const shape = @import("../../models/shape/shape.zig");
 
 fn onCanvasClick(ctx: *const Tool.ToolContext) !void {
     const canvas = ctx.canvas;
-    var obj = shape.createObject(canvas.document.allocator, .arc) catch return;
+    var obj = shape.createObject(canvas.document.allocator, .broken) catch return;
     defer obj.deinit(canvas.allocator);
     try obj.setProperty(canvas.document.allocator, .{ .data = .{ .position = ctx.document_point } });
     try canvas.document.addObject(obj);

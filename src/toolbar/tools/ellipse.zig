@@ -1,5 +1,5 @@
 const Tool = @import("../Tool.zig");
-const shape = @import("../models/shape/shape.zig");
+const shape = @import("../../models/shape/shape.zig");
 
 fn onCanvasClick(ctx: *const Tool.ToolContext) !void {
     const canvas = ctx.canvas;

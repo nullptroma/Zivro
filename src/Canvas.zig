@@ -8,8 +8,8 @@ const Rect_i = basic_models.Rect_i;
 const Size_i = basic_models.Size_i;
 const Point2_f = @import("models/basic_models.zig").Point2_f;
 const Color = dvui.Color;
-const tools = @import("tools.zig");
-const Toolbar = @import("Toolbar.zig");
+const tools = @import("toolbar/tools.zig");
+const Toolbar = @import("toolbar/Toolbar.zig");
 const random_document = @import("random_document.zig");
 const Canvas = @This();
 
