@@ -8,7 +8,6 @@ fn onCanvasClick(ctx: *const Tool.ToolContext) !void {
     var obj = shape.createObject(canvas.document.allocator, .line) catch return;
     defer obj.deinit(canvas.allocator);
     try obj.setProperty(canvas.document.allocator, .{ .data = .{ .position = ctx.document_point } });
-    try canvas.document.addObject(obj);
-    canvas.requestRedraw();
+    try ctx.addObject(obj);
 }
 pub const tool = Tool.Tool{ .onCanvasClick = onCanvasClick };
