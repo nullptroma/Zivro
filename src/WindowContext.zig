@@ -24,6 +24,7 @@ pub const OpenDocument = struct {
             &self.document,
             (&self.cpu_render).renderEngine(),
         );
+        self.selected_object = null;
     }
 
     pub fn deinit(self: *OpenDocument) void {
