@@ -7,7 +7,7 @@ const shape_mod = @import("shape.zig");
 
 /// Свойства фигуры по умолчанию.
 pub const default_shape_properties = [_]Property{
-    .{ .data = .{ .end_point = .{ .x = 100, .y = 0 } } },
+    .{ .data = .{ .end_point = .{ .x = 100, .y = 200 } } },
 };
 
 /// Теги обязательных свойств.
