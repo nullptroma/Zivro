@@ -30,6 +30,5 @@ pub fn guiFrame(ctx: *WindowContext) bool {
     }
     root.deinit();
 
-    ctx.frame_index += 1;
     return true;
 }
