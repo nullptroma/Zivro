@@ -370,7 +370,7 @@ fn drawStatsPanel(stats: RenderStats, frame_index: u64) void {
         },
     );
     {
-        dvui.label(@src(), "Frame time: {}ms", .{stats.render_time_ns / std.time.ns_per_ms}, .{});
+        dvui.label(@src(), "Frame time: {d:.2}ms", .{@as(f32, @floatFromInt(stats.render_time_ns)) / std.time.ns_per_ms}, .{});
         dvui.label(@src(), "Frame index: {}", .{frame_index}, .{});
     }
     panel.deinit();
