@@ -90,17 +90,16 @@ fn randomizeObjectProperties(allocator: std.mem.Allocator, doc_size: *const Size
 }
 
 /// Создаёт в документе случайные фигуры (line, ellipse, broken).
-pub fn addRandomShapes(doc: *Document, rng: std.Random) !void {
+pub fn addRandomShapes(doc: *Document, allocator: std.mem.Allocator, rng: std.Random) !void {
     const max_total: usize = 80;
     var total_count: usize = 0;
-    const allocator = doc.allocator;
 
     const n_root = rng.intRangeLessThan(usize, 6, 15);
     for (0..n_root) |_| {
         if (total_count >= max_total) break;
         var obj = try shape.createObject(allocator, randomShapeKind(rng));
         try randomizeObjectProperties(allocator, &doc.size, &obj, rng);
-        try doc.addObject(obj);
+        try doc.addObject(allocator, obj);
         total_count += 1;
     }
 

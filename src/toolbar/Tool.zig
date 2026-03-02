@@ -13,8 +13,8 @@ pub const ToolContext = struct {
     pub fn addObject(self: *const ToolContext, template: Document.Object) !void {
         var obj = template;
         const local_pos = self.computeLocalPosition();
-        try obj.setProperty(self.canvas.document.allocator, .{ .data = .{ .position = local_pos } });
-        try self.canvas.document.addObjectUnderParentId(self.selected_object_id, obj);
+        try obj.setProperty(self.canvas.allocator, .{ .data = .{ .position = local_pos } });
+        try self.canvas.document.addObjectUnderParentId(self.canvas.allocator, self.selected_object_id, obj);
         self.canvas.requestRedraw();
     }
 

@@ -3,7 +3,7 @@ const shape = @import("../../models/shape/shape.zig");
 
 fn onCanvasClick(ctx: *const Tool.ToolContext) !void {
     const canvas = ctx.canvas;
-    var obj = shape.createObject(canvas.document.allocator, .broken) catch return;
+    var obj = shape.createObject(canvas.allocator, .broken) catch return;
     defer obj.deinit(canvas.allocator);
     try ctx.addObject(obj);
 }

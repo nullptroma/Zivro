@@ -122,7 +122,7 @@ fn objectTree(ctx: *WindowContext) void {
                     }
                 },
                 .delete => |obj_id| {
-                    _ = doc.removeObjectById(obj_id);
+                    _ = doc.removeObjectById(ctx.allocator, obj_id);
                     if (open_doc.selected_object_id == obj_id)
                         open_doc.selected_object_id = null;
                     open_doc.canvas.requestRedraw();
