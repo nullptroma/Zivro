@@ -381,27 +381,21 @@ fn drawStatsPanel(stats: RenderStats, frame_index: u64) void {
 
 fn drawPropertyEditor(canvas: *Canvas, obj: *Document.Object, prop: *const Property, row_index: usize) void {
     const row_id: usize = row_index * 16;
+    const is_even = row_index % 2 == 0;
     var row = dvui.box(
         @src(),
         .{ .dir = .vertical },
         .{
             .id_extra = row_id,
             .expand = .horizontal,
-            .padding = dvui.Rect{ .y = 2 },
+            .padding = dvui.Rect{ .y = 2, .x = 4 },
+            .corner_radius = dvui.Rect.all(4),
+            .background = is_even,
+            .color_fill = if (is_even) dvui.Color.black.opacity(0.4) else .{},
         },
     );
     {
         const tag = std.meta.activeTag(prop.data);
-
-        // Скрываем строку с цветом заливки, если заполнение выключено.
-        if (tag == .fill_rgba) {
-            const filled_prop = obj.getProperty(.filled);
-            const filled = if (filled_prop) |p| p.filled else false;
-            if (!filled) {
-                row.deinit();
-                return;
-            }
-        }
 
         dvui.labelNoFmt(@src(), propertyLabel(tag), .{}, .{});
 
