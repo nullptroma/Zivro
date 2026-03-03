@@ -15,6 +15,8 @@ pub const Data = union(enum) {
 
     size: Size_f,
     radii: Radii_f,
+    /// Процент дуги эллипса: 100 — полный эллипс, 50 — полуэллипс (0..100).
+    arc_percent: f32,
     end_point: Point2_f,
 
     points: std.ArrayList(Point2_f),

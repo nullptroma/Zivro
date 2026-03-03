@@ -30,7 +30,7 @@ fn drawObject(
 
     switch (obj.shape) {
         .line => line.draw(ctx, obj),
-        .ellipse => ellipse.draw(ctx, obj),
+        .ellipse => try ellipse.draw(ctx, obj, allocator),
         .broken => try broken.draw(ctx, obj, allocator),
         .arc => arc.draw(ctx, obj),
     }
