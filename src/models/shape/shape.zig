@@ -7,8 +7,6 @@ const basic_models = @import("../basic_models.zig");
 const line = @import("line.zig");
 const ellipse = @import("ellipse.zig");
 const broken = @import("broken.zig");
-const arc = @import("arc.zig");
-
 pub const Rect = basic_models.Rectf;
 
 /// Создаёт объект с дефолтными общими и фигурными свойствами.
@@ -19,7 +17,6 @@ pub fn createObject(allocator: std.mem.Allocator, shape_kind: Object.ShapeKind) 
         .line => try line.appendDefaultShapeProperties(allocator, &obj),
         .ellipse => try ellipse.appendDefaultShapeProperties(allocator, &obj),
         .broken => try broken.appendDefaultShapeProperties(allocator, &obj),
-        .arc => try arc.appendDefaultShapeProperties(allocator, &obj),
     }
     return obj;
 }
@@ -50,7 +47,6 @@ fn requiredTagsFor(kind: Object.ShapeKind) []const std.meta.Tag(PropertyData) {
         .line => line.getRequiredTags(),
         .ellipse => ellipse.getRequiredTags(),
         .broken => broken.getRequiredTags(),
-        .arc => arc.getRequiredTags(),
     };
 }
 
@@ -60,7 +56,6 @@ pub fn getLocalBounds(obj: *const Object) !Rect {
         .line => line.getLocalBounds(obj),
         .ellipse => ellipse.getLocalBounds(obj),
         .broken => broken.getLocalBounds(obj),
-        .arc => arc.getLocalBounds(obj),
     };
 }
 

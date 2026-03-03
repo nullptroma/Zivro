@@ -85,7 +85,6 @@ fn randomizeObjectProperties(allocator: std.mem.Allocator, doc_size: *const Size
             }
             try obj.setProperty(allocator, .{ .data = .{ .points = points } });
         },
-        .arc => {},
     }
 }
 
