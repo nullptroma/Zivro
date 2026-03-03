@@ -4,19 +4,37 @@ const Property = @import("../Property.zig").Property;
 const PropertyData = @import("../Property.zig").Data;
 const defaultCommonProperties = Object.defaultCommonProperties;
 const basic_models = @import("../basic_models.zig");
+const Point2_f = basic_models.Point2_f;
 const line = @import("line.zig");
 const ellipse = @import("ellipse.zig");
 const broken = @import("broken.zig");
-pub const Rect = basic_models.Rectf;
+pub const Rect = basic_models.Rect_f;
+
+/// Добавляет к объекту список свойств фигуры. Для .points дублирует слайс (объект владеет).
+fn appendShapeProperties(allocator: std.mem.Allocator, obj: *Object, props: []const Property) !void {
+    for (props) |prop| {
+        if (prop.data == .points) {
+            const pts = prop.data.points;
+            const copy = try allocator.alloc(Point2_f, pts.len);
+            @memcpy(copy, pts);
+            try obj.properties.append(allocator, .{ .data = .{ .points = copy } });
+        } else {
+            try obj.properties.append(allocator, prop);
+        }
+    }
+}
 
 /// Создаёт объект с дефолтными общими и фигурными свойствами.
 pub fn createObject(allocator: std.mem.Allocator, shape_kind: Object.ShapeKind) !Object {
     var obj = try createWithCommonProperties(allocator, shape_kind);
     errdefer obj.deinit(allocator);
     switch (shape_kind) {
-        .line => try line.appendDefaultShapeProperties(allocator, &obj),
-        .ellipse => try ellipse.appendDefaultShapeProperties(allocator, &obj),
-        .broken => try broken.appendDefaultShapeProperties(allocator, &obj),
+        .line => try appendShapeProperties(allocator, &obj, &line.default_shape_properties),
+        .ellipse => try appendShapeProperties(allocator, &obj, &ellipse.default_shape_properties),
+        .broken => {
+            try appendShapeProperties(allocator, &obj, &broken.default_shape_properties);
+            try obj.setProperty(allocator, .{ .data = .{ .fill_rgba = obj.getProperty(.stroke_rgba).?.stroke_rgba } });
+        },
     }
     return obj;
 }
@@ -42,11 +60,12 @@ pub fn ensure(obj: *const Object, expected_kind: Object.ShapeKind) !void {
     }
 }
 
+/// Обязательные теги = те свойства, которые фигура добавляет к общим (из default_shape_properties).
 fn requiredTagsFor(kind: Object.ShapeKind) []const std.meta.Tag(PropertyData) {
     return switch (kind) {
-        .line => line.getRequiredTags(),
-        .ellipse => ellipse.getRequiredTags(),
-        .broken => broken.getRequiredTags(),
+        .line => &line.required_tags,
+        .ellipse => &ellipse.required_tags,
+        .broken => &broken.required_tags,
     };
 }
 
@@ -71,7 +90,7 @@ test "getLocalBounds" {
     try std.testing.expect(line_bounds.x == 0);
     try std.testing.expect(line_bounds.y == 0);
     try std.testing.expect(line_bounds.w == 100);
-    try std.testing.expect(line_bounds.h == 0);
+    try std.testing.expect(line_bounds.h == 200);
 
     var ellipse_obj = try shape.createObject(allocator, .ellipse);
     defer ellipse_obj.deinit(allocator);

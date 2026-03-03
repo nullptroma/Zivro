@@ -19,7 +19,8 @@ pub const Data = union(enum) {
     arc_percent: f32,
     end_point: Point2_f,
 
-    points: std.ArrayList(Point2_f),
+    /// Владеет памятью; при deinit/clone — free/duplicate.
+    points: []const Point2_f,
     /// Замкнутый контур (для ломаной: отрезок последняя–первая точка + заливка).
     closed: bool,
 
@@ -39,7 +40,7 @@ pub const Property = struct {
 
     pub fn deinit(self: *Property, allocator: std.mem.Allocator) void {
         switch (self.data) {
-            .points => |*list| list.deinit(allocator),
+            .points => |slice| allocator.free(slice),
             else => {},
         }
         self.* = undefined;
@@ -47,9 +48,13 @@ pub const Property = struct {
 
     pub fn clone(self: Property, allocator: std.mem.Allocator) !Property {
         return switch (self.data) {
-            .points => |list| .{
+            .points => |slice| .{
                 .data = .{
-                    .points = try list.clone(allocator),
+                    .points = blk: {
+                        const copy = try allocator.alloc(Point2_f, slice.len);
+                        @memcpy(copy, slice);
+                        break :blk copy;
+                    },
                 },
             },
             else => .{ .data = self.data },
