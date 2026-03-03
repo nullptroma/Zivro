@@ -84,8 +84,7 @@ fn randomizeObjectProperties(allocator: std.mem.Allocator, doc_size: *const Size
                 x += randFloat(rng, -40, 80);
                 y += randFloat(rng, -30, 60);
             }
-            const slice = try allocator.alloc(Point2_f, list.items.len);
-            @memcpy(slice, list.items);
+            const slice = try allocator.dupe(Point2_f, list.items);
             try obj.setProperty(allocator, .{ .data = .{ .points = slice } });
         },
     }

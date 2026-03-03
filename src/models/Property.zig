@@ -51,8 +51,7 @@ pub const Property = struct {
             .points => |slice| .{
                 .data = .{
                     .points = blk: {
-                        const copy = try allocator.alloc(Point2_f, slice.len);
-                        @memcpy(copy, slice);
+                        const copy = try allocator.dupe(Point2_f, slice);
                         break :blk copy;
                     },
                 },
