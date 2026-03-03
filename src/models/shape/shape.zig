@@ -32,7 +32,7 @@ pub fn createObject(allocator: std.mem.Allocator, shape_kind: Object.ShapeKind) 
         .ellipse => try appendShapeProperties(allocator, &obj, &ellipse.default_shape_properties),
         .broken => {
             try appendShapeProperties(allocator, &obj, &broken.default_shape_properties);
-            try obj.setProperty(allocator, .{ .data = .{ .fill_rgba = obj.getProperty(.stroke_rgba).?.stroke_rgba } });
+            try obj.setProperty(allocator, .{ .data = .{ .fill_rgba = obj.getProperty(.stroke_rgba).? } });
         },
     }
     return obj;
