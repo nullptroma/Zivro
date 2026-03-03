@@ -18,6 +18,11 @@ pub const Data = union(enum) {
     end_point: Point2_f,
 
     points: std.ArrayList(Point2_f),
+    /// Замкнутый контур (для ломаной: отрезок последняя–первая точка + заливка).
+    closed: bool,
+
+    /// Включена ли заливка.
+    filled: bool,
 
     /// Цвет заливки, 0xRRGGBBAA.
     fill_rgba: u32,

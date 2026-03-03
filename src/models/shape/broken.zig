@@ -25,6 +25,9 @@ pub fn appendDefaultShapeProperties(allocator: std.mem.Allocator, obj: *Object) 
     var points = std.ArrayList(Point2_f).empty;
     try points.appendSlice(allocator, &default_points);
     try obj.properties.append(allocator, .{ .data = .{ .points = points } });
+    try obj.properties.append(allocator, .{ .data = .{ .closed = false } });
+    try obj.properties.append(allocator, .{ .data = .{ .filled = true } });
+    try obj.properties.append(allocator, .{ .data = .{ .fill_rgba = obj.getProperty(.stroke_rgba).?.stroke_rgba } });
 }
 
 /// Локальные границы: AABB по точкам.
