@@ -8,6 +8,7 @@ pub fn main() !void {
     // std.heap.GeneralPurposeAllocator was renamed to DebugAllocator recently.
     var gpa: std.heap.DebugAllocator(.{}) = .init;
     defer _ = gpa.deinit();
+
     const allocator = gpa.allocator();
 
     var backend = try SDLBackend.initWindow(.{
