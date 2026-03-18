@@ -15,8 +15,7 @@ fn appendShapeProperties(allocator: std.mem.Allocator, obj: *Object, props: []co
     for (props) |prop| {
         if (prop.data == .points) {
             const pts = prop.data.points;
-            const copy = try allocator.alloc(Point2_f, pts.len);
-            @memcpy(copy, pts);
+            const copy = try allocator.dupe(Point2_f, pts);
             try obj.properties.append(allocator, .{ .data = .{ .points = copy } });
         } else {
             try obj.properties.append(allocator, prop);
@@ -33,7 +32,7 @@ pub fn createObject(allocator: std.mem.Allocator, shape_kind: Object.ShapeKind) 
         .ellipse => try appendShapeProperties(allocator, &obj, &ellipse.default_shape_properties),
         .broken => {
             try appendShapeProperties(allocator, &obj, &broken.default_shape_properties);
-            try obj.setProperty(allocator, .{ .data = .{ .fill_rgba = obj.getProperty(.stroke_rgba).?.stroke_rgba } });
+            try obj.setProperty(allocator, .{ .data = .{ .fill_rgba = obj.getProperty(.stroke_rgba).? } });
         },
     }
     return obj;

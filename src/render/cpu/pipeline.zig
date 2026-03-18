@@ -16,10 +16,10 @@ pub const Transform = struct {
     opacity: f32 = 1.0,
 
     pub fn init(obj: *const Document.Object) Transform {
-        const pos = if (obj.getProperty(.position)) |p| p.position else Point2_f{ .x = 0, .y = 0 };
-        const angle = if (obj.getProperty(.angle)) |p| p.angle else 0;
-        const scale = if (obj.getProperty(.scale)) |p| p.scale else Scale2_f{ .scale_x = 1, .scale_y = 1 };
-        const opacity = if (obj.getProperty(.opacity)) |p| p.opacity else 1.0;
+        const pos = obj.getProperty(.position) orelse Point2_f{ .x = 0, .y = 0 };
+        const angle = obj.getProperty(.angle) orelse 0;
+        const scale = obj.getProperty(.scale) orelse Scale2_f{ .scale_x = 1, .scale_y = 1 };
+        const opacity = obj.getProperty(.opacity) orelse 1.0;
         return .{
             .position = pos,
             .angle = angle,
@@ -273,7 +273,7 @@ const FillCanvas = struct {
         }.lessThan);
 
         // Семена: по строкам находим сегменты (пары x), пересекаем с окном буфера, берём середину сегмента.
-        var seeds = findFillSeeds(self, keys_buf.items, buf_w_i, buf_h_i, allocator) catch return;
+        var seeds = findFillSeeds(keys_buf.items, buf_w_i, buf_h_i, allocator) catch return;
         defer seeds.deinit(allocator);
 
         var stack = std.ArrayList(Point2_i).empty;
@@ -304,13 +304,11 @@ const FillCanvas = struct {
 
     /// По строкам: рёбра (подряд идущие x) → сегменты между ними. Семена — середины чётных сегментов (при чётном числе границ).
     fn findFillSeeds(
-        self: *const FillCanvas,
         keys: []const Point2_i,
         buf_w_i: i32,
         buf_h_i: i32,
         allocator: std.mem.Allocator,
     ) !std.ArrayList(Point2_i) {
-        _ = self;
         var list = std.ArrayList(Point2_i).empty;
         errdefer list.deinit(allocator);
         var segments = std.ArrayList(struct { left: i32, right: i32 }).empty;
