@@ -170,7 +170,7 @@ pub fn example(self: CpuRenderEngine, canvas_size: Size_i, visible_rect: Rect_i)
         .Squares => renderSquares(pixels, canvas_size, visible_rect),
     }
 
-    return try dvui.textureCreate(pixels, width, height, .nearest, .rgba_8_8_8_8);
+    return try dvui.textureCreate(pixels, width, height, .nearest, .abgr_8_8_8_8);
 }
 
 pub fn renderEngine(self: *CpuRenderEngine) RenderEngine {
@@ -189,7 +189,7 @@ pub fn renderDocument(self: *CpuRenderEngine, document: *const Document, canvas_
     try cpu_draw.drawDocument(pixels, width, height, visible_rect, document, canvas_size, self._allocator);
     self._renderStats.render_time_ns = t.read();
 
-    return try dvui.textureCreate(pixels, width, height, .nearest, .rgba_8_8_8_8);
+    return try dvui.textureCreate(pixels, width, height, .nearest, .abgr_8_8_8_8);
 }
 
 pub fn getStats(self: CpuRenderEngine) RenderStats {
